@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -22,15 +22,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout complete project
-        uses: actions/checkout@v4
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/checkout@v6.1.0
 
       - name: Validate original game
         run: |
-          test -s public/index.html
-          echo "Original Teeny Winnies game found."
+          if [ ! -s public/index.html ]; then
+            echo "::error::Falta public/index.html o está vacío"
+            exit 1
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload game website
         uses: actions/upload-pages-artifact@v3
