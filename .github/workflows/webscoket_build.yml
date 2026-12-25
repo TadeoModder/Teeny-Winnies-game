@@ -1,0 +1,41 @@
+
+name: Teeny Winnies - Full project package
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete project
+        uses: actions/checkout@v4
+
+      - name: Validate original game and backend files
+        run: |
+          test -s public/index.html
+          test -s server.js
+          test -s package.json
+          test -s Dockerfile
+          test -s docker-compose.yml
+          echo "Game and original WebSocket backend files are present."
+
+      - name: Package entire original project
+        run: |
+          zip -r teeny-winnies-full-project.zip . \
+            -x ".git/*" ".github/*"
+
+      - name: Upload complete project artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: teeny-winnies-full-project
+          path: teeny-winnies-full-project.zip
+          if-no-files-found: error
+          retention-days: 14
