@@ -1,0 +1,18 @@
+
+{
+  "name": "teeny-winnies-exe",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Teeny Winnies.exe with global WebSocket TOP 100 leaderboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
